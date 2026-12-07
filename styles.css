@@ -1,0 +1,63 @@
+/* Reset básico */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo e centralização da página */
+body {
+    height: 100vh;
+    display: flex;
+    background: #012909e6;
+}
+
+/* Área do tabuleiro */
+.memory-game {
+    width: 640px;
+    height: 640px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    perspective: 1000px;
+}
+
+/* Estilo de cada carta */
+.memory-card {
+    width: calc(25% - 10px);
+    height: calc(33.333% - 10px);
+    margin: 5px;
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
+    transform: scale(1);
+    transition: transform .5s;
+}
+
+/* Efeito ao clicar na carta */
+.memory-card:active {
+    transform: scale(0.97);
+    transition: transform .2s;
+}
+
+/*Frente e verso da carta sobrepostos */
+.front-face,
+.back-face {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    position: absolute;
+    border-radius: 5px;
+    background: #79cb3de6;
+    backface-visibility: hidden;
+}
+
+/* Rotação da carta quando virada */
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+
+/* Posiciona a face da frente para o efeito de virar em 3D */
+.front-face {
+    transform: rotateY(180deg);
+}
